@@ -55,10 +55,10 @@ Starting from practice and combining the latest RAG technology development trend
 
 ### Part I: RAG Fundamentals
 
-**Chapter 1 Unlocking RAG** [📖 View Chapter](en/chapter1)
-1. [x] [RAG Introduction](en/chapter1/01_RAG_intro.md) - RAG technology overview and application scenarios
-2. [x] [Preparation](en/chapter1/02_preparation.md) - Environment configuration and tool preparation
-3. [x] [Four Steps to Build RAG](en/chapter1/03_get_start_rag.md) - Quick start with RAG development
+**Chapter 1 Unlocking RAG** [📖 View Chapter](chapter1)
+1. [x] [RAG Introduction](chapter1/01_RAG_intro.md) - RAG technology overview and application scenarios
+2. [x] [Preparation](chapter1/02_preparation.md) - Environment configuration and tool preparation
+3. [x] [Four Steps to Build RAG](chapter1/03_get_start_rag.md) - Quick start with RAG development
 
 **Chapter 2 Data Preparation** [📖 View Chapter](en/chapter2)
 1. [x] [Data Loading](en/chapter2/04_data_load.md) - Multi-format document processing and loading
