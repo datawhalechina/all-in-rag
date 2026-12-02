@@ -38,6 +38,8 @@ wget https://github.com/milvus-io/milvus/releases/download/v2.5.14/milvus-standa
 Invoke-WebRequest -Uri "https://github.com/milvus-io/milvus/releases/download/v2.5.14/milvus-standalone-docker-compose.yml" -OutFile "docker-compose.yml"
 ```
 
+> 注意：`minio/minio` 镜像仓库已无法从 Docker Hub 拉取。请打开下载的 `docker-compose.yml`，将 `image: minio/minio:RELEASE.2024-05-28T17-19-04Z` 改为 `image: milvusdb/minio:RELEASE.2024-05-28T17-19-04Z`。
+
 **第二步：启动 Milvus 服务**
 
 在 `docker-compose.yml` 文件所在的目录中，运行以下命令以后台模式启动 Milvus：
