@@ -1,0 +1,4 @@
+neo4j>=5
+openai
+python-dotenv
+pytest
