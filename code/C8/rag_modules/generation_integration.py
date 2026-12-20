@@ -368,14 +368,17 @@ class GenerationIntegrationModule:
         
         Args:
             docs: 文档列表
-            max_length: 最大长度
+            max_length: 包含元数据和分隔线在内的最大字符数
             
         Returns:
             格式化的上下文字符串
         """
+        if max_length <= 0:
+            return ""
         if not docs:
-            return "暂无相关食谱信息。"
+            return "暂无相关食谱信息。"[:max_length]
         
+        divider = "\n" + "="*50 + "\n"
         context_parts = []
         current_length = 0
         
@@ -390,13 +393,18 @@ class GenerationIntegrationModule:
                 metadata_info += f" | 难度: {doc.metadata['difficulty']}"
             
             # 构建文档文本
-            doc_text = f"{metadata_info}\n{doc.page_content}\n"
+            header = f"{divider}{metadata_info}\n"
+            doc_text = f"{header}{doc.page_content}\n"
             
             # 检查长度限制
             if current_length + len(doc_text) > max_length:
+                if not context_parts:
+                    suffix = "…（已截断）"
+                    if len(header) + len(suffix) >= max_length:
+                        return doc.page_content[:max_length]
+                    return doc_text[:max_length - len(suffix)] + suffix
                 break
             
             context_parts.append(doc_text)
             current_length += len(doc_text)
-        divider = "\n" + "="*50 + "\n"
-        return divider + divider.join(context_parts)
+        return "".join(context_parts)
