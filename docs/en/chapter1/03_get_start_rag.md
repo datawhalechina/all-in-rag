@@ -118,6 +118,8 @@ load_dotenv()
 
 ### 3.2 Data Preparation
 
+> **Missing illustrations in the Markdown preview?** The examples index the text of `easy-rl-chapter1.md` and run without the images. You can [read the illustrated chapter on Easy RL](https://github.com/datawhalechina/easy-rl/blob/master/docs/chapter1/chapter1.md). For a local preview, copy Easy RL's [`docs/img/ch1` directory](https://github.com/datawhalechina/easy-rl/tree/master/docs/img/ch1) to `data/C1/img/ch1` in this repository. Figure 1.1 should be at `data/C1/img/ch1/1.1.png`.
+
 - **Load raw documents**: First define the path to the Markdown file, then use `TextLoader` to load the file as a knowledge source.
     ```python
     markdown_path = "../../data/C1/markdown/easy-rl-chapter1.md"

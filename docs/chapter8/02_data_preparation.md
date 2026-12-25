@@ -99,6 +99,33 @@ class DataPreparationModule:
 
 #### 2.2.1 批量加载Markdown文件
 
+> **菜谱图片打不开？** 如果图片文件的第一行是 `version https://git-lfs.github.com/spec/v1`，说明文件里保存的是 Git LFS 指针。本节只遍历 `*.md` 文件，缺少图片不影响文本检索。要查看配图，可以按 `data/C8/cook/dishes` 下的相对路径在 [HowToCook 的菜谱目录](https://github.com/Anduin2017/HowToCook/tree/master/dishes) 中找到对应菜谱，例如[小龙虾](https://github.com/Anduin2017/HowToCook/tree/master/dishes/aquatic/小龙虾)。
+
+<details>
+<summary>在本地生成带配图的菜谱副本（可选）</summary>
+
+下载[与示例配图匹配的 HowToCook 版本](https://github.com/Anduin2017/HowToCook/tree/060a7433067336951686c23c9c9c0cf0bc87a32b)，解压后将文件夹命名为 `HowToCook`，放在与 `all-in-rag` 同级的目录。在 `all-in-rag` 根目录运行以下 Python 代码。它只在新建的 `../cook-preview/dishes` 中替换指针文件，保留原始检索数据。
+
+```python
+from pathlib import Path
+from shutil import copyfile, copytree
+
+source = Path("../HowToCook/dishes")
+preview = Path("../cook-preview/dishes")
+lfs_header = b"version https://git-lfs.github.com/spec/v1"
+if not source.is_dir():
+    raise FileNotFoundError(source)
+
+copytree("data/C8/cook/dishes", preview)
+for path in preview.rglob("*"):
+    if path.is_file() and path.read_bytes().startswith(lfs_header):
+        copyfile(source / path.relative_to(preview), path)
+```
+
+打开 `../cook-preview/dishes/aquatic/小龙虾/小龙虾.md` 的 Markdown 预览，即可看到成品图。
+
+</details>
+
 ```python
 def load_documents(self) -> List[Document]:
     """加载文档数据"""

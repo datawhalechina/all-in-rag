@@ -120,6 +120,8 @@ load_dotenv()
 
 ### 3.2 数据准备
 
+> **预览示例文档时看不到插图？** 本节用 `easy-rl-chapter1.md` 的文本构建索引，运行示例无需下载图片。可以直接阅读 [Easy RL 第一章图文版](https://github.com/datawhalechina/easy-rl/blob/master/docs/chapter1/chapter1.md)。如需在本地预览，请将 Easy RL 的 [`docs/img/ch1` 目录](https://github.com/datawhalechina/easy-rl/tree/master/docs/img/ch1) 复制到本项目的 `data/C1/img/ch1`。例如，图 1.1 的路径应为 `data/C1/img/ch1/1.1.png`。
+
 - **加载原始文档**: 先定义Markdown文件的路径，然后使用`TextLoader`加载该文件作为知识源。
     ```python
     markdown_path = "../../data/C1/markdown/easy-rl-chapter1.md"
